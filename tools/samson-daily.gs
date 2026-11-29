@@ -10,7 +10,8 @@ const TO = 'angie@framingangie.com';
 const BCC = 'thedanon@gmail.com';
 const GABRIEL = 'thedanon@gmail.com';
 const SENDER_NAME = 'Samson';
-const IMG_BASE = 'https://raw.githubusercontent.com/mentatdgt/img-assets/main/s/';
+const IMG_ROOT = 'https://raw.githubusercontent.com/mentatdgt/img-assets/main/';
+const IMG_BASE = IMG_ROOT + 's/'; // set 1; files with a folder (e.g. 's2/175_x.png') load from IMG_ROOT
 const TZ = 'Asia/Singapore';
 const START_HOUR = 7;   // earliest send (inclusive)
 const END_HOUR = 12;   // latest send (noon)
@@ -967,6 +968,875 @@ const STORIES = [
   }
 ];
 
+// ---------- Set 2 (queued behind set 1) ----------
+// Set 1 = STORIES[0..SET1_COUNT-1] (the original 89). Set 2 is appended after them, so old
+// indices in the 'order' property never change. Run appendNewStories() once after pasting.
+const SET1_COUNT = 89;
+const SET2_STORIES = [
+  {
+    "file": "s2/091_contented_face.png",
+    "themes": [
+      "cozy"
+    ],
+    "subject": "Ten Out of Ten, Would Purr Again 😌",
+    "paragraphs": [
+      "Grangie, today I reached maximum contentment. 😌 Breakfast was fishy, the sun was warm on your table, and you gave me three chin scratches without me even asking. I closed my eyes and smiled so wide my whiskers went sideways.",
+      "Ruby asked what I was so happy about. I didn't tell her. A cat never reveals his secrets. (The secret was the fish.) 🐟"
+    ]
+  },
+  {
+    "file": "s2/092_big_eyes.png",
+    "subject": "Did Somebody Say Tuna? 👀",
+    "paragraphs": [
+      "I was minding my own business in my basket when I heard it. The sound of a can. A small metal click from the kitchen. My eyes went so big and round that I think they took up my whole face. 👀",
+      "I ran to the kitchen at top speed. It was a can of chickpeas. Chickpeas, Grangie! Who opens a can that isn't for me? I walked away very slowly so everybody could see how disappointed I was."
+    ]
+  },
+  {
+    "file": "s2/093_little_blep.png",
+    "subject": "Oops, Forgot My Tongue Again 👅",
+    "paragraphs": [
+      "Today I did a blep. That's when my tongue pops out a tiny bit and I forget to put it back. 👅 I was sitting on your table, thinking deep thoughts, and it just stayed there.",
+      "You laughed and took a picture. Ruby laughed too. I don't see what's so funny. It's very relaxing to let your tongue have a little vacation. I put it back eventually. Probably."
+    ]
+  },
+  {
+    "file": "s2/094_wink.png",
+    "subject": "Just Between Us 😉",
+    "paragraphs": [
+      "Grangie, I have a secret to share, so I'm winking. 😉 This morning when Yati came by, I hid behind the sofa and she walked right past me. Right past! The policewoman did not catch me for once.",
+      "Of course she found me ten minutes later because my tail was sticking out. But for ten whole minutes I was the greatest escape artist in Singapore. Don't tell her I told you."
+    ]
+  },
+  {
+    "file": "s2/095_open_mouth_surprise.png",
+    "subject": "WHAT. Was. THAT?! 😱",
+    "paragraphs": [
+      "Something terrible happened today. The vacuum cleaner came out of the cupboard. Without warning! I made this face, Grangie. My mouth went wide open and my eyes nearly popped out. 😱",
+      "I ran to the bedroom and stayed under the bed until the monster went back to sleep. Ruby said it was only cleaning. Cleaning what? It was roaring! I'm still a little bit shaken, so I'll need extra treats to recover."
+    ]
+  },
+  {
+    "file": "s2/096_unimpressed.png",
+    "subject": "I Am Not Amused 😒",
+    "paragraphs": [
+      "Grangie, I want to file a complaint. 😒 Today my dinner was the plain kibble, not the smelly fish one. I sat in front of my bowl and gave it this look for a very long time, so everyone would understand.",
+      "Nobody understood. Ruby just said, \"Eat your food, Samson.\" So I ate it, but I ate it in a very unimpressed way. Tomorrow I expect fish. That's all."
+    ]
+  },
+  {
+    "file": "s2/097_nose_booping.png",
+    "subject": "Boop! Did You Feel That? 👃",
+    "paragraphs": [
+      "Today I tried a new game. I pushed my nose right up against your camera when you were on a video call. Boop! 👃 Suddenly the whole screen was just my nose and my chin.",
+      "The people in the call laughed and said hello to me. I think I was the most important person in the meeting. You moved me back to my basket, but I'm sure they'll want me at the next one too."
+    ]
+  },
+  {
+    "file": "s2/098_puffed_cheeks.png",
+    "subject": "Holding In a Very Big Sneeze 😤",
+    "paragraphs": [
+      "Grangie, I puffed my cheeks up today because I was holding in a sneeze. Ruby was dusting the shelf, and the dust came floating straight toward my nose. 😤",
+      "I held it and held it, and my face got rounder and rounder like a pau. Then: ACHOO! The sneeze was so big I fell off the sofa cushion. Ruby said bless you. I said nothing and pretended it never happened."
+    ]
+  },
+  {
+    "file": "s2/099_starry_eyes.png",
+    "subject": "I Have Seen Heaven and It Smells Like Fish ✨",
+    "paragraphs": [
+      "Today Ruby came home with a new packet of treats. The fishy kind. The very smelly kind. When she opened it, my eyes turned into two little stars. ✨✨",
+      "I sat so nicely, Grangie. My best sitting ever. She gave me three, and I would have done anything for a fourth. I think I would even let Yati put my cone on without a fight. Maybe. Let's not test it."
+    ]
+  },
+  {
+    "file": "s2/100_laughing_closeup.png",
+    "subject": "Hahaha, the Bird Fell Off the Branch 😹",
+    "paragraphs": [
+      "Grangie, I laughed so hard today. 😹 There was a pigeon on the corridor railing, puffing itself up to look important. Then the wind came and it wobbled and had to flap like crazy to stay on.",
+      "I laughed so much my mouth opened all the way and you could see my little teeth. The pigeon looked at me through the window like it was my fault. It wasn't. It was the wind. But it was very funny."
+    ]
+  },
+  {
+    "file": "s2/101_chin_from_below.png",
+    "themes": [
+      "cozy"
+    ],
+    "subject": "The View From Down There 🙃",
+    "paragraphs": [
+      "Today I sat on the edge of your table and stretched my chin up as high as it would go. This is the official signal for \"chin scratches, please.\" 🙃",
+      "You were busy typing, so I stretched higher. And higher. Eventually my whole fluffy chest was in front of your screen and you had no choice. Best chin scratches of the week. Persistence works, Grangie."
+    ]
+  },
+  {
+    "file": "s2/102_paws_on_glass.png",
+    "subject": "Let Me In! Let Me In! 🐾",
+    "paragraphs": [
+      "Ruby closed the bedroom door today to fold the laundry, and I was on the wrong side. 🐾 So I stood up and pressed both paws against the glass panel and looked as sad as I could.",
+      "It took exactly forty seconds before she opened it. I walked in, sniffed the laundry, and walked straight out again. I didn't need to go in. I just needed to know I could."
+    ]
+  },
+  {
+    "file": "s2/103_top_down_potato.png",
+    "themes": [
+      "cozy"
+    ],
+    "subject": "Loaf Mode: Activated 🥔",
+    "paragraphs": [
+      "Grangie, today I turned into a potato. 🥔 That's when I tuck all four paws under my body and become perfectly round. You looked down at me from your chair and laughed because all you could see was a stripy ball with ears.",
+      "Being a potato is very serious work. You must not move. You must look slightly grumpy. I stayed like that for an hour on your table. Then I unloafed, stretched, and became a cat again. Just in time for dinner."
+    ]
+  },
+  {
+    "file": "s2/104_inverted_hello.png",
+    "subject": "Hello From Upside Down! 🙃",
+    "paragraphs": [
+      "Hi Grangie! I'm saying hello upside down today. 🙃 I rolled onto my back on the sofa and let my head hang off the edge, so the whole flat looked like the ceiling was the floor.",
+      "Everything is more interesting upside down. The fan looked like a flower, and Ruby walked on the ceiling. I stayed like that until the blood went to my head and I got a little dizzy. Worth it."
+    ]
+  },
+  {
+    "file": "s2/105_incoming_paw.png",
+    "themes": [
+      "energy"
+    ],
+    "subject": "High Five, Grangie! 🖐️",
+    "paragraphs": [
+      "Today I practiced my high five. 🖐️ I saw you do it with Ruby once and I think it's a very important human greeting. So when you held your hand near me, I lifted my paw and booped it. Pink toe beans and everything.",
+      "You were so impressed you gave me a treat. So now I know high fives = treats. I'll be doing a lot of high fives from now on. Please keep the treats nearby."
+    ]
+  },
+  {
+    "file": "s2/106_over_shoulder.png",
+    "subject": "Don't Mind Me, Just Supervising 👀",
+    "paragraphs": [
+      "Grangie, I saw you looking at me from across the room today, so I gave you my best over-the-shoulder look. 👀 Very mysterious. Like a movie star cat.",
+      "Actually I was watching a lizard on the wall behind you. But you thought I was being dramatic for you, so I let you believe it. A little mystery is good for a relationship."
+    ]
+  },
+  {
+    "file": "s2/107_glass_squish.png",
+    "subject": "Squished My Face on the Window 🫠",
+    "paragraphs": [
+      "Today I pressed my face against the sliding door so hard that my cheeks went flat. 🫠 There was a moth on the other side and I wanted to get as close as possible.",
+      "Ruby said I left a nose print on the glass. Yes. That's my signature. Artists always sign their work. She cleaned it off, so I made another one. Art cannot be stopped."
+    ]
+  },
+  {
+    "file": "s2/108_side_peek.png",
+    "subject": "I Can See You... 👁️",
+    "paragraphs": [
+      "Grangie, I'm hiding behind the door today. 👁️ Only half my face is showing. I'm sure nobody can see me.",
+      "I was waiting for Yati, because I heard her shoes outside and I know what that means. Cone check. Medicine. Maybe a bath. So I hid. She found me in about three seconds. I need a better door."
+    ]
+  },
+  {
+    "file": "s2/109_yawn_closeup.png",
+    "themes": [
+      "cozy"
+    ],
+    "subject": "The Biggest Yawn in Singapore 🥱",
+    "paragraphs": [
+      "Today I did the biggest yawn of my whole life. 🥱 My mouth opened so wide you could see all the way to my breakfast. I even made a little squeaky noise at the end.",
+      "You laughed and yawned too. Then Ruby yawned. Then I yawned again. Yawns are contagious, Grangie. I started a yawn chain in the whole flat, and then I went to sleep. Mission complete."
+    ]
+  },
+  {
+    "file": "s2/110_fisheye_face.png",
+    "subject": "Very Close, Very Curious 🔍",
+    "paragraphs": [
+      "Grangie, your phone was lying on the table today, so I put my face right up close to see what was inside. 🔍 The camera was on, and suddenly my nose looked enormous and my eyes looked like two big moons.",
+      "I've decided that's the handsome cat who lives in your phone. He copies everything I do. I'll keep an eye on him. He looks suspicious."
+    ]
+  },
+  {
+    "file": "s2/111_sandwich.png",
+    "themes": [
+      "cozy",
+      "cold"
+    ],
+    "subject": "I Am the Filling 🥪",
+    "paragraphs": [
+      "Today Ruby put two sofa cushions on top of each other and I squeezed right in between them. 🥪 She said I was a Samson sandwich. I said nothing because I was busy being warm and squished.",
+      "It's the best way to nap. Soft on top, soft on the bottom, and a cozy cat in the middle. Nobody is allowed to eat this sandwich, though. Especially not Yati."
+    ]
+  },
+  {
+    "file": "s2/112_mushroom_hat.png",
+    "subject": "Tiny Mushroom Gentleman 🍄",
+    "paragraphs": [
+      "Grangie, I found my true calling. I'm a mushroom. 🍄 Ruby put a little red hat on me for a picture, and I sat very still on the floor like I was growing there.",
+      "Mushrooms don't have to do anything. They just sit. I'm very good at that. I sat so well that I fell asleep, and Ruby said it was the most mushroom thing she'd ever seen."
+    ]
+  },
+  {
+    "file": "s2/113_round_balloon.png",
+    "subject": "Too Much Dinner, I'm a Balloon Now 🎈",
+    "paragraphs": [
+      "I ate a very big dinner today. Fish, then more fish, then a few crunchy treats for dessert. 🎈 Afterwards I lay on my back on the floor and felt like a big round balloon.",
+      "Ruby rubbed my tummy, but only a little, because I warned her with one paw. I might float away, Grangie. If you see a stripy balloon going past the window, please wave."
+    ]
+  },
+  {
+    "file": "s2/114_ice_cube_cuddle.png",
+    "themes": [
+      "hot"
+    ],
+    "subject": "Hugging an Ice Cube Because It's SO Hot 🧊",
+    "paragraphs": [
+      "Grangie, it was so hot today. 🥵 The floor was warm, my fur was warm, even my cone felt warm. Ruby dropped an ice cube on the floor by accident and I hugged it like a best friend. 🧊",
+      "It was cold on my tummy and very slippery. It kept sliding away and I kept chasing it. In the end it turned into a little puddle and I was sad. Ice cubes don't last. Please send more."
+    ]
+  },
+  {
+    "file": "s2/115_tornado.png",
+    "themes": [
+      "energy"
+    ],
+    "subject": "Samson the Spinning Tornado 🌪️",
+    "paragraphs": [
+      "Today I chased my tail. 🌪️ I didn't plan it. It just appeared behind me and looked very suspicious. So I spun around to get it, and it ran away, so I spun faster.",
+      "Ruby said I looked like a little tornado. I spun until I fell over. Then I lay on the floor and the whole room kept spinning without me. I never caught my tail. Next time, tail. Next time."
+    ]
+  },
+  {
+    "file": "s2/116_steamer_dumpling.png",
+    "themes": [
+      "cozy",
+      "cold"
+    ],
+    "subject": "I'm a Dim Sum Today 🥟",
+    "paragraphs": [
+      "Grangie, I found a new bed today. It's a round bamboo basket from the kitchen. Ruby said it's for steaming dumplings, but it fits me perfectly, so now it's a cat basket. 🥟",
+      "I curled up inside and a little dumpling-shaped cushion sat on my head. Ruby said I was the cutest char siew pau she'd ever seen. Please don't steam me. I prefer just being warm."
+    ]
+  },
+  {
+    "file": "s2/117_snail_shell.png",
+    "themes": [
+      "rain",
+      "cold"
+    ],
+    "subject": "Slow Day, Snail Mode 🐌",
+    "paragraphs": [
+      "Today was a very slow day. 🐌 I moved from my basket to the sofa. Then from the sofa to the floor. Then I curled up into a spiral like a snail and stayed there.",
+      "You asked if I was okay. I was fine, Grangie. I was just taking my time. Snails never hurry and they always get there in the end. Wherever \"there\" is. Probably the food bowl."
+    ]
+  },
+  {
+    "file": "s2/118_pocket_cat.png",
+    "subject": "Small Enough to Fit in Your Pocket 👖",
+    "paragraphs": [
+      "Grangie, I have good news. I'm small enough to fit in a pocket. 👖 Well, a big pocket. Ruby's old jeans were on the floor and I crawled inside the back pocket. Mostly my head fit.",
+      "Now I'd like you to carry me everywhere in your pocket. To the shops, to the office, to the kitchen. Especially the kitchen. I'll be very quiet. Mostly."
+    ]
+  },
+  {
+    "file": "s2/119_shopping_bags.png",
+    "subject": "Retail Therapy Was a Success 🛍️",
+    "paragraphs": [
+      "Grangie, I went shopping today! 🛍️ Well, Ruby went shopping and I helped unpack. There were three bags. The red one had toilet rolls. The yellow one had vegetables. The blue one had... CAT FOOD. 🐟",
+      "I was so happy I walked around with my nose in the blue bag the whole time. Then I sat inside the yellow bag, because empty bags are the best part of shopping."
+    ]
+  },
+  {
+    "file": "s2/120_polite_bow.png",
+    "subject": "Thank You for the Treats 🙇",
+    "paragraphs": [
+      "Today Ruby gave me my favorite treat, so I did a little bow to say thank you. 🙇 I tucked my paws in and lowered my head very politely, like a proper gentleman cat.",
+      "Ruby was so touched she gave me another one. Grangie, I think I've discovered something important. Good manners lead to more treats. I'll be bowing a lot more."
+    ]
+  },
+  {
+    "file": "s2/121_waiter.png",
+    "subject": "Table for One, Madam? ☕",
+    "paragraphs": [
+      "Good morning, Grangie! Today I'm your waiter. ☕ I've brought you a cup of coffee and a slice of strawberry cake on a tray. Please don't ask how I carried it. Cats have their ways.",
+      "As your waiter, I must ask for a tip. I accept fish, chin scratches, and lint roller massages. I'll be waiting right here in my basket on your table. No rush. (Please rush.)"
+    ]
+  },
+  {
+    "file": "s2/122_dessert_decision.png",
+    "subject": "Cake or Donut? A Very Hard Question 🤔",
+    "paragraphs": [
+      "Grangie, I had a very difficult decision today. 🤔 There was strawberry cake on one side and a chocolate donut on the other. Ruby said I can't eat either of them. But I'm allowed to think about them, aren't I?",
+      "I thought for a very long time. I put my paw on my chin like a professor. In the end I chose... the fish in my bowl. Because it was actually for me. A wise cat knows what's really on his menu."
+    ]
+  },
+  {
+    "file": "s2/123_secret_agent.png",
+    "subject": "Agent Samson, On a Secret Mission 🕵️",
+    "paragraphs": [
+      "Grangie, this is top secret. 🕵️ Today I'm Agent Samson. I wore my detective hat and coat and hid behind the bedroom door to watch the kitchen.",
+      "My mission was to find out where Ruby hides the treats. I watched for an hour. Mission result: top cupboard, left side. Unfortunately I can't reach it. Mission continues tomorrow. Please burn this email after reading."
+    ]
+  },
+  {
+    "file": "s2/124_paperwork_overload.png",
+    "subject": "Too Much Paperwork, Send Help 📚",
+    "paragraphs": [
+      "Grangie, I've been working so hard today. 📚 You left a big pile of papers on the table, so I decided to help you sort them. I carried them. I sat on them. I knocked some on the floor so you'd have fewer.",
+      "I was sweating from all the work. You picked them up and said, \"Samson, these were in order.\" Well, now they're in a new order. Samson order. You're welcome."
+    ]
+  },
+  {
+    "file": "s2/125_orchestra_conductor.png",
+    "subject": "Maestro Samson Conducts the Morning 🎵",
+    "paragraphs": [
+      "Today I'm a conductor. 🎵 Every morning the flat plays its own music. The fridge hums. The fan whirrs. Your keyboard goes clickety-clack. The birds outside sing. And I'm in charge of all of it.",
+      "I waved my paw and the kettle whistled right on cue. Ruby clapped. I bowed. Tomorrow's concert starts at breakfast time. Front-row seats are reserved for fish."
+    ]
+  },
+  {
+    "file": "s2/126_window_cleaner.png",
+    "themes": [
+      "hot"
+    ],
+    "subject": "Samson's Sparkly Window Service ✨",
+    "paragraphs": [
+      "Grangie, I started a cleaning business today. ✨ Ruby was cleaning the windows, so I put on my apron and helped. My job was to put my nose on the glass right after she wiped it.",
+      "She said I was making it dirtier. I said I was checking that it's clean. Nose testing is very important. The windows are now sparkly and also have about twelve tiny nose prints. Full service."
+    ]
+  },
+  {
+    "file": "s2/127_photographer.png",
+    "subject": "Say Cheese! (Or Fish) 📸",
+    "paragraphs": [
+      "Today I'm the photographer! 📸 You're always taking pictures of me, so it was my turn. I sat behind your phone on the table and stared at you very hard.",
+      "Say fish, Grangie! I didn't actually press any buttons because my paws are too fluffy. But I'm sure I took a beautiful picture with my eyes. It's in my memory, and it's my favorite one."
+    ]
+  },
+  {
+    "file": "s2/128_painter.png",
+    "subject": "An Artist Is Never Understood 🎨",
+    "paragraphs": [
+      "Grangie, I've become a painter. 🎨 I wore my red beret and made a masterpiece. Well, I walked across Ruby's drawing paper with wet paws after stepping in my water bowl. Same thing.",
+      "It's called \"Paw Prints at Sunset.\" Ruby didn't like it at first, but now it's stuck on the fridge. I think that means it's in a gallery. I'm a famous artist now."
+    ]
+  },
+  {
+    "file": "s2/129_liquid_sofa_cat.png",
+    "themes": [
+      "hot"
+    ],
+    "subject": "Melted on the Sofa, Do Not Disturb 🫠",
+    "paragraphs": [
+      "Grangie, it's so hot today that I've melted. 🫠 I'm lying across the arm of the sofa with my legs hanging down on both sides, like spilled ice cream.",
+      "Ruby asked me to move so she could sit down. I gave her this look and stayed exactly where I was. When it's this hot, a cat must not be moved. Please send the fan in my direction."
+    ]
+  },
+  {
+    "file": "s2/130_shrimp_sleep.png",
+    "themes": [
+      "rain",
+      "cold"
+    ],
+    "subject": "Curled Up Like a Little Prawn 🦐",
+    "paragraphs": [
+      "Today I curled up into the roundest ball ever. 🦐 Nose touching my tail, paws tucked in, eyes shut tight. Ruby said I looked like a little prawn. A prawn that snores.",
+      "It was raining outside and the flat was cool and quiet, perfect for being small and round. I slept for three hours. I don't remember anything, which means it was a very good nap."
+    ]
+  },
+  {
+    "file": "s2/131_grooming_leg_up.png",
+    "subject": "Bath Time, Please Look Away 🛁",
+    "paragraphs": [
+      "Grangie, please don't look. 🛁 I'm doing my bath. That's when I lift one leg straight up in the air and lick all the tricky bits. It's very elegant, even though Ruby says I look like a ballerina doing yoga.",
+      "When my cone is off I can finally reach everything, so I take my time. Yati came by and I froze with my leg in the air. She said, \"Cone back on, Samson.\" She always knows."
+    ]
+  },
+  {
+    "file": "s2/132_forgot_tongue.png",
+    "subject": "My Tongue Got Stuck Out 😛",
+    "paragraphs": [
+      "Something silly happened today. I was licking my paw, then I heard a noise in the kitchen, and I looked up so fast that I forgot to put my tongue back. 😛",
+      "I sat there with big surprised eyes and my tongue just hanging out. You laughed so hard you had to put your cup down. I still don't know what the noise was. I hope it was fish."
+    ]
+  },
+  {
+    "file": "s2/133_sink_cat.png",
+    "themes": [
+      "hot"
+    ],
+    "subject": "The Sink Is My Swimming Pool 🚰",
+    "paragraphs": [
+      "Grangie, the bathroom sink is the coolest place in the flat. 🚰 It's smooth, it's round, and it's exactly cat-shaped. On hot days I curl up in it and the cold porcelain feels lovely on my tummy.",
+      "Ruby wanted to brush her teeth, but the sink was busy. She had to brush her teeth in the kitchen. Sorry, Ruby. First come, first served."
+    ]
+  },
+  {
+    "file": "s2/134_wall_gecko.png",
+    "subject": "There's a Cicak on the Wall! 🦎",
+    "paragraphs": [
+      "GRANGIE! There's a cicak on the wall! 🦎 A little gecko, right near the ceiling, just sitting there like he owns the place. I've been watching him for two hours.",
+      "I chattered at him. I wiggled my bottom. He didn't move. Then he went chk-chk-chk at me, like he was laughing. I'll get him one day. For now, I'm keeping a very close eye on that cicak."
+    ]
+  },
+  {
+    "file": "s2/135_grass_hunter.png",
+    "themes": [
+      "energy"
+    ],
+    "subject": "The Fierce Jungle Hunter 🌿",
+    "paragraphs": [
+      "Grangie, today I was a tiger in the jungle. 🌿 Ruby brought home a little pot of cat grass and put it on the floor. I hid behind it with my most dangerous eyes.",
+      "I was hunting Ruby's feet. When they walked past, I pounced! Then I ate some of the jungle. Cat grass is delicious. Very fierce, very crunchy. The tiger is now napping."
+    ]
+  },
+  {
+    "file": "s2/136_bird_chatter.png",
+    "themes": [
+      "hot"
+    ],
+    "subject": "Ek-Ek-Ek! The Bird Is Back 🐦",
+    "paragraphs": [
+      "Grangie, the little brown bird came back to the tree outside the window today! 🐦 I sat on the windowsill and made my special bird noise. Ek-ek-ek-ek! My mouth went all funny and my tail twitched.",
+      "The bird sang back at me. I think we're friends now. Or enemies. It's hard to tell with birds. Either way, I watched him all morning while the sun was shining. Best TV ever."
+    ]
+  },
+  {
+    "file": "s2/137_zoomies.png",
+    "themes": [
+      "energy"
+    ],
+    "subject": "3 a.m. Zoomies, Sorry Not Sorry 💨",
+    "paragraphs": [
+      "Grangie, I have a confession. 💨 Last night at three o'clock in the morning, I got the zoomies. I ran from the bedroom to the kitchen to the living room and back again. Thump thump thump thump.",
+      "Ruby woke up and said, \"Samson, WHY?\" I don't know why. My legs just needed to run. Then I lay down and fell asleep immediately, very satisfied. Ruby didn't. Sorry, Ruby."
+    ]
+  },
+  {
+    "file": "s2/138_scratching_post.png",
+    "themes": [
+      "energy"
+    ],
+    "subject": "Scratch, Scratch, Ahhh, That's Better 🪵",
+    "paragraphs": [
+      "Today I gave my scratching post a big hug and scratched it really hard. 🪵 It's the best feeling, Grangie. Stretch out long, dig in your claws, and scratch scratch scratch.",
+      "Then I climbed up to my bubble bed on top and looked down at everyone. From up there I can see your table, the kitchen and the window. King of the castle. 👑"
+    ]
+  },
+  {
+    "file": "s2/139_paper_bag.png",
+    "themes": [
+      "cozy",
+      "rain"
+    ],
+    "subject": "This Bag Is Mine Now 🛍️",
+    "paragraphs": [
+      "Grangie, a paper bag arrived today. 🛍️ Ruby put it on the floor for just one second, and I was inside it before she could blink. Now it's my house.",
+      "It's crinkly, it's cozy and nobody can see me in here. Except my tail, which is sticking out. Ruby said I'll have to come out eventually. I don't think so. I'm going to live here forever. Or until dinner."
+    ]
+  },
+  {
+    "file": "s2/140_box_bottom.png",
+    "subject": "If It Fits, I Sits (Mostly) 📦",
+    "paragraphs": [
+      "Grangie, a box came today! 📦 I jumped straight in. Unfortunately, the box was a bit too small, so only my bottom fit. My front half and tail were hanging out.",
+      "But the rule is: if it fits, I sits. And my bottom fits. So I sat. Ruby laughed so much she couldn't take a picture straight. Big box next time, please."
+    ]
+  },
+  {
+    "file": "s2/141_rain_window.png",
+    "themes": [
+      "rain",
+      "cold"
+    ],
+    "subject": "Watching the Rain Come Down 🌧️",
+    "paragraphs": [
+      "It's raining today, Grangie. 🌧️ Big drops sliding down the window, and the sky is all gray. I sat on the windowsill and watched them for a very long time.",
+      "The rain sounds like a hundred tiny cats tapping on the glass. It made the whole flat cool and sleepy. I watched until my eyes got heavy, then I went and curled up in my basket next to you. Rainy days are thinking days."
+    ]
+  },
+  {
+    "file": "s2/142_glass_bowl.png",
+    "themes": [
+      "hot"
+    ],
+    "subject": "I Fit in the Fruit Bowl 🥣",
+    "paragraphs": [
+      "Grangie, I found the perfect bed today. 🥣 Ruby took the oranges out of the big glass bowl on the table, and I jumped right in and curled up.",
+      "It's round and cool and just my size. Ruby said, \"That's for fruit.\" I said, \"I'm a fruit now.\" A stripy, fluffy fruit. She let me stay. The oranges are now on the counter, feeling left out."
+    ]
+  },
+  {
+    "file": "s2/143_plant_mischief.png",
+    "subject": "The Plant Fell Over All By Itself 🪴",
+    "paragraphs": [
+      "Grangie, I need to tell you about the plant. 🪴 It fell over. By itself. I was just sitting next to it with my paw out, and then it was on the floor and there was soil everywhere.",
+      "I have no idea how it happened. Ruby looked at me, then at the plant, then at me again. I smiled my most innocent smile. She's still not sure it was me. Neither am I. Probably the wind."
+    ]
+  },
+  {
+    "file": "s2/144_tissue_thief.png",
+    "themes": [
+      "energy"
+    ],
+    "subject": "I Pulled Out All the Tissues, Oops 🧻",
+    "paragraphs": [
+      "Today I discovered that the tissue box has endless tissues. 🧻 You pull one out, and another one pops up. Pull that one, another one! It's magic, Grangie.",
+      "I pulled out maybe thirty before Ruby caught me. There were tissues all over the floor like snow. She said, \"Samson!\" I looked at her with a tissue in my mouth. It wasn't my fault. The box kept giving them to me."
+    ]
+  },
+  {
+    "file": "s2/145_curtain_climber.png",
+    "themes": [
+      "energy"
+    ],
+    "subject": "Climbing Mount Curtain ⛰️",
+    "paragraphs": [
+      "Grangie, I climbed the curtain today! ⛰️ All the way up, claw over claw, like a mountaineer. I got about halfway, then looked down and realized I didn't have a plan for getting back.",
+      "I just hung there, very still, with big eyes. Ruby had to come and rescue me. She said, \"Not again, Samson.\" Again? I don't remember doing it before. (I do.)"
+    ]
+  },
+  {
+    "file": "s2/146_paper_shredder.png",
+    "themes": [
+      "energy"
+    ],
+    "subject": "I Made Confetti! 🎉",
+    "paragraphs": [
+      "Grangie, I helped with recycling today. 🎉 There was an old newspaper on the floor, and I shredded it into a hundred tiny pieces with my claws and teeth. It was the best fun.",
+      "Paper flew everywhere, like a party. I rolled around in it. Ruby came in and gasped. I think she was impressed by how much work I'd done. Then she got the broom. Party's over."
+    ]
+  },
+  {
+    "file": "s2/147_laundry_hide.png",
+    "themes": [
+      "cozy",
+      "cold"
+    ],
+    "subject": "Hiding in the Warm Laundry 🧺",
+    "paragraphs": [
+      "Grangie, Ruby brought the laundry in from the drying rack today and dumped it on the bed. 🧺 It was warm and smelled like sunshine, so I burrowed right under the towel.",
+      "She couldn't find me for ten minutes. Then she picked up the towel and there I was, peeking out. She said I'm not supposed to be in the clean laundry. But it's the coziest place in the flat. Now the clean laundry has a bit of Samson fur on it. That's a bonus."
+    ]
+  },
+  {
+    "file": "s2/148_keyboard_occupier.png",
+    "themes": [
+      "cozy"
+    ],
+    "subject": "Sorry, Your Laptop Is Mine Now 💻",
+    "paragraphs": [
+      "Grangie, your laptop was warm and you weren't using it, so I lay on it. 💻 Right on the keyboard. It's the best heated bed.",
+      "When you came back there were about four hundred letter g's on the screen. Gggggggggg. I think I wrote you a letter. It means \"I love you, and please move your laptop somewhere I can't sleep on it.\" (Just kidding. Don't move it.)"
+    ]
+  },
+  {
+    "file": "s2/149_cupboard_peek.png",
+    "subject": "Who's in the Cupboard? Me! 🚪",
+    "paragraphs": [
+      "Grangie, the cupboard door was open a little bit today, so I squeezed inside. 🚪 It was dark and quiet, with blankets and boxes. A perfect secret hideout.",
+      "Ruby walked past and I peeked out through the gap. She jumped! Then she laughed and said I was a cupboard monster. I'm not a monster. I'm a cupboard explorer. There's a big difference."
+    ]
+  },
+  {
+    "file": "s2/150_sock_thief.png",
+    "subject": "The Sock Bandit Strikes Again 🧦",
+    "paragraphs": [
+      "Grangie, I stole a sock today. 🧦 A white one with red stripes. It was on the floor near Ruby's shoes, and it was looking at me.",
+      "I picked it up in my mouth and walked around the flat with it, very proud. Ruby followed me and said, \"Give it back, Samson.\" I hid it under the sofa. Now she only has one sock. The sock bandit wins again."
+    ]
+  },
+  {
+    "file": "s2/151_tape_paw.png",
+    "subject": "Help, the Tape Got Me! 🩹",
+    "paragraphs": [
+      "Grangie, I was attacked today. 🩹 By tape. Ruby was wrapping a parcel, and I wanted to help, so I poked the roll of tape with my paw. It stuck. I shook my paw. It stayed stuck.",
+      "I made a face of total shock. Ruby laughed and peeled it off very gently. I've decided tape is my enemy now. I will never trust it again. I'll be watching the parcel very closely."
+    ]
+  },
+  {
+    "file": "s2/152_broken_vase.png",
+    "subject": "I Didn't Do It (I Did It) 🏺",
+    "paragraphs": [
+      "Grangie, I need to tell you something. 🏺 The blue and white vase with the pink flowers is now in a few pieces on the floor. There's water everywhere. I was sitting next to it when it happened.",
+      "I looked up at the ceiling and tried to look innocent. Ruby didn't believe me. I got a little talk about the table not being a playground. I'm very sorry. I'll be extra good for the rest of the week. Or the day. Let's say the day."
+    ]
+  },
+  {
+    "file": "s2/153_please_carry_me.png",
+    "subject": "Up! Up! Pick Me Up! 🙌",
+    "paragraphs": [
+      "Grangie, today I really wanted to be carried. 🙌 I stood up on my back legs and reached up with both paws and meowed my loudest meow.",
+      "When you picked me up I put my head on your shoulder and purred. From up there I can see everything, and I don't have to use my short legs. Can I be carried every day? Please?"
+    ]
+  },
+  {
+    "file": "s2/154_forehead_kiss.png",
+    "themes": [
+      "cozy"
+    ],
+    "subject": "Forehead Kisses Are the Best Kisses 😚",
+    "paragraphs": [
+      "Grangie, this morning you gave me a forehead kiss. 😚 Right between my ears. I closed my eyes and leaned into it, and my whole body went soft.",
+      "I know I sometimes pretend I don't like kisses. But I do. Especially forehead ones. Especially from you. Please don't tell Ruby I said this. I have a reputation to protect. 💛"
+    ]
+  },
+  {
+    "file": "s2/155_hold_finger.png",
+    "themes": [
+      "cozy"
+    ],
+    "subject": "I'm Holding Your Finger, Don't Go 🤝",
+    "paragraphs": [
+      "Today I held your finger with both paws, Grangie. 🤝 You were scratching my chin and tried to stop, so I grabbed your finger and hugged it.",
+      "That means \"don't stop.\" It also means \"I love you.\" Mostly it means \"don't stop.\" You laughed and kept scratching. That's the right answer. 💛"
+    ]
+  },
+  {
+    "file": "s2/156_waiting_at_door.png",
+    "subject": "Waiting for You by the Door 🚪",
+    "paragraphs": [
+      "Grangie, you went out today, and I waited by the front door the whole time. 🚪 Okay, not the whole time. I had a nap and a snack in the middle. But I came back to the door and waited properly.",
+      "When I heard your keys jingle, my ears went straight up. Then you walked in and I pretended I was just passing by. Very casual. But I was so happy you were home."
+    ]
+  },
+  {
+    "file": "s2/157_breakfast_in_bed.png",
+    "themes": [
+      "cozy",
+      "cold"
+    ],
+    "subject": "Breakfast in Bed, Like a King 🍳",
+    "paragraphs": [
+      "Grangie, today I had breakfast in bed. 🍳 Ruby made eggs and toast for herself and brought a tray to bed. I climbed under the blanket next to her and sat right in front of the tray like it was mine.",
+      "She gave me one tiny piece of egg. It was delicious. I think every morning should start this way. Warm blanket, soft pillow, eggs. Please tell Ruby I'll expect this daily."
+    ]
+  },
+  {
+    "file": "s2/158_daisy_for_mum.png",
+    "subject": "A Flower for You, Grangie 🌼",
+    "paragraphs": [
+      "Grangie, I picked a flower for you. 🌼 It's a daisy. I found it in the vase Ruby brought home and I very carefully took it out with my teeth.",
+      "I'm holding it up for you now. It's a bit chewed at the bottom, but that's how you know it came from me. Thank you for looking after me, and for all the lint roller rubs. This flower is for you. 💛"
+    ]
+  },
+  {
+    "file": "s2/159_head_massage.png",
+    "themes": [
+      "cozy"
+    ],
+    "subject": "Head Massage = Instant Melt 💆",
+    "paragraphs": [
+      "Grangie, your head massages are the best in the world. 💆 Today you rubbed the top of my head with your fingers and I melted completely. My eyes closed. My ears went flat. I started purring like a motorbike.",
+      "Then you brought out the lint roller and rolled it down my back, and I nearly fainted from happiness. I'd give this massage parlor five stars. I'll be back tomorrow. And the day after."
+    ]
+  },
+  {
+    "file": "s2/160_tucked_in_bed.png",
+    "themes": [
+      "cold",
+      "cozy"
+    ],
+    "subject": "Tucked In and Toasty 🛏️",
+    "paragraphs": [
+      "Grangie, tonight Ruby tucked me into bed with a little blanket, right up to my chin. 🛏️ The aircon was on and the room was chilly, but I was snug as a dumpling.",
+      "I closed my eyes and purred until I fell asleep. Goodnight, Grangie. Sweet dreams. I'll dream about fish, as usual."
+    ]
+  },
+  {
+    "file": "s2/161_lap_cat.png",
+    "themes": [
+      "cozy",
+      "rain"
+    ],
+    "subject": "Your Lap Is My Favorite Place 🛋️",
+    "paragraphs": [
+      "Today I climbed onto your lap and stayed there for two hours, Grangie. 🛋️ You wanted to get up for a drink, but I was asleep. And the rule is, you can't move when the cat is asleep. Everybody knows that.",
+      "You're very soft and very warm. Better than the sofa. Better than my basket. Maybe even better than the bubble bed. Thank you for being my favorite cushion."
+    ]
+  },
+  {
+    "file": "s2/162_slipper_guardian.png",
+    "subject": "Guardian of the Slippers 🥿",
+    "paragraphs": [
+      "Grangie, I have a new job. 🥿 I'm guarding your slippers. I sat next to them by the door all afternoon so nobody could steal them.",
+      "Nobody did. Probably because I was so fierce. When you came to put them on, I gave you a look like, \"You're welcome.\" They're a little warm because I sat on one. That's a free service."
+    ]
+  },
+  {
+    "file": "s2/163_kopitiam.png",
+    "themes": [
+      "rain"
+    ],
+    "subject": "Kopi-O at the Kopitiam, Please ☕",
+    "paragraphs": [
+      "Grangie, today I went to the kopitiam! ☕ Well, I imagined it while Ruby told me about her lunch. I sat at a round marble table with a cup of kopi, watching the uncles read the newspaper.",
+      "I didn't drink the kopi, of course. Cats don't drink coffee. I just sniffed it and looked important. Then I ordered fish ball noodles, extra fish balls, no noodles. The auntie said that's not on the menu. I said it should be."
+    ]
+  },
+  {
+    "file": "s2/164_kaya_toast.png",
+    "subject": "Kaya Toast Makes Me So Happy 🍞",
+    "paragraphs": [
+      "Grangie, Ruby had kaya toast for breakfast today, and the smell made me so happy. 🍞 Butter, toast and sweet kaya. I sat right next to her plate and smiled my biggest smile.",
+      "I didn't get any, because Ruby said it's not cat food. But I smelled it a lot. Smelling counts as half eating. I think I ate half a kaya toast with my nose. Delicious."
+    ]
+  },
+  {
+    "file": "s2/165_durian_discovery.png",
+    "subject": "What IS That Smell?! 🤢",
+    "paragraphs": [
+      "GRANGIE. Something terrible happened today. 🤢 Ruby brought home a big spiky fruit called durian. She opened it in the kitchen and a smell came out that knocked my whiskers backward.",
+      "My eyes went wide and I backed away very slowly. Everyone in the flat said it was delicious. I don't believe them. I love smelly food, but even I have limits. I'm sleeping in the bedroom tonight with the door shut."
+    ]
+  },
+  {
+    "file": "s2/166_mrt_commuter.png",
+    "subject": "Samson Takes the MRT 🚇",
+    "paragraphs": [
+      "Grangie, I took the MRT today! 🚇 Okay, I watched a video of it on your phone. But in my imagination I wore a little backpack and held the strap, and I stood very nicely while the train went whoosh.",
+      "I would have tapped my card, but my paw is too fluffy. Next stop: the fish market. Please mind the gap. And please mind the cat."
+    ]
+  },
+  {
+    "file": "s2/167_market_shopper.png",
+    "subject": "Wet Market Morning 🐟",
+    "paragraphs": [
+      "Grangie, Ruby went to the wet market this morning and I went in my imagination. 🐟 I had a little red basket and I walked past the vegetables, past the carrots and the bok choy, straight to the fish stall.",
+      "The fish uncle had a whole row of shiny fish. I put the vegetables in my basket to be responsible. But my heart was with the fish. Ruby came home with some, and now my heart is very happy."
+    ]
+  },
+  {
+    "file": "s2/168_leaf_umbrella.png",
+    "themes": [
+      "rain"
+    ],
+    "subject": "My Leaf Umbrella Works Great ☔",
+    "paragraphs": [
+      "Grangie, it rained so hard today! ☔ Big heavy Singapore rain, the kind that sounds like a drum. I imagined I went outside with a giant leaf as my umbrella and stood in the puddles, nice and dry.",
+      "Really, I watched from the window, under my blanket, which was even drier. But I was brave in my heart. Rainy days are perfect for cuddles and naps. Stay dry, Grangie! 🌧️"
+    ]
+  },
+  {
+    "file": "s2/169_hdb_window.png",
+    "themes": [
+      "hot"
+    ],
+    "subject": "Watching the Neighborhood From My Window 🏢",
+    "paragraphs": [
+      "Grangie, today I spent the whole morning at the window, watching our neighborhood. 🏢 The block across the road, the trees, the uncle walking his dog, the auntie with her shopping trolley.",
+      "I know everyone's routine now. The bird comes at nine. The garbage truck comes at ten. I'm the official neighborhood watch cat. Nothing happens here without me knowing about it."
+    ]
+  },
+  {
+    "file": "s2/170_astronaut.png",
+    "themes": [
+      "energy"
+    ],
+    "subject": "Samson in Space! 🚀",
+    "paragraphs": [
+      "Grangie, today I went to SPACE! 🚀 I put on my astronaut suit and floated past the stars. Earth was right below me, big and blue. I waved at you from up there.",
+      "In space there's no gravity, so food floats. A fish could float right into my mouth! That's my dream. Then Ruby called me for dinner and I came straight back to Earth. Space is great, but dinner is better."
+    ]
+  },
+  {
+    "file": "s2/171_mountaineer.png",
+    "themes": [
+      "energy"
+    ],
+    "subject": "I Climbed a Mountain (The Sofa) 🏔️",
+    "paragraphs": [
+      "Grangie, I climbed a mountain today! 🏔️ It was very tall and very steep. Okay, it was the back of the sofa. But it was a mountain to me, and I carried my backpack the whole way.",
+      "At the top I looked out at the whole flat and shouted, \"I did it!\" (It came out as a meow.) The view was beautiful. You were waving from your table. I waved back. Then I came down for a snack."
+    ]
+  },
+  {
+    "file": "s2/172_snorkeler.png",
+    "themes": [
+      "hot"
+    ],
+    "subject": "Snorkeling With the Fishies 🐠",
+    "paragraphs": [
+      "Grangie, today I went snorkeling! 🐠 In my dreams, anyway. It was a hot afternoon, and I fell asleep on the cool floor and dreamed I was swimming in the sea with goggles on.",
+      "There were orange fish everywhere. I didn't eat them, because we were friends. I just swam next to them and blew bubbles. When I woke up, I was very hungry. Dream fish don't count."
+    ]
+  },
+  {
+    "file": "s2/173_camping.png",
+    "themes": [
+      "cozy",
+      "cold"
+    ],
+    "subject": "Camping Out Under the Stars 🏕️",
+    "paragraphs": [
+      "Grangie, I went camping tonight! 🏕️ Ruby put a blanket over two chairs and made a tent in the living room. She put a little lamp next to it, and I crawled right inside.",
+      "It was dark and cozy, and I could see the lamp glowing. I pretended I was in the forest with the stars above me. Camping is great. No mosquitoes, and my food bowl is right there."
+    ]
+  },
+  {
+    "file": "s2/174_fishing.png",
+    "themes": [
+      "hot"
+    ],
+    "subject": "I Caught a Fish! (Almost) 🎣",
+    "paragraphs": [
+      "GRANGIE! I went fishing today! 🎣 Well, Ruby waved my fish toy on a stick, and I imagined I was sitting on a jetty with a straw hat and a fishing rod. Then the fish jumped!",
+      "I nearly caught it. I really did. It was right there, splashing. Then it got away. But I'm very proud of myself. Tomorrow I'll catch it for sure. Then we can have fish for dinner. Mostly me."
+    ]
+  },
+  {
+    "file": "s2/175_snail_rider.png",
+    "subject": "Riding a Snail, Full Speed Ahead 🐌",
+    "paragraphs": [
+      "Grangie, today I rode a snail! 🐌 He was very friendly and had a big smile. I sat on his shell and shouted, \"Faster! Faster!\"",
+      "He didn't go faster. He's a snail. But I had a lovely time anyway, waving at everyone we passed. We traveled about one meter in the whole afternoon. It was the best slow adventure ever."
+    ]
+  },
+  {
+    "file": "s2/176_gardening.png",
+    "themes": [
+      "hot"
+    ],
+    "subject": "Samson the Gardener 🌻",
+    "paragraphs": [
+      "Grangie, I'm a gardener now! 🌻 Ruby bought a sunflower in a pot and put it by the window. I helped her water it with a little watering can. Mostly I watched the water come out, because water is very interesting.",
+      "The sunflower is taller than me already. I sit next to it every morning to check it's growing. I'm a very good gardener. I haven't eaten a single leaf. Yet."
+    ]
+  },
+  {
+    "file": "s2/177_butterfly_nose.png",
+    "subject": "A Butterfly Landed on My Nose! 🦋",
+    "paragraphs": [
+      "GRANGIE! A butterfly came to visit today! 🦋 It flew in through the window and landed right on the tip of my nose. A yellow one!",
+      "I went completely cross-eyed trying to look at it. I didn't move a whisker because I didn't want to scare it away. After a while it flew off out the window. I think it was saying hello. Best day ever."
+    ]
+  },
+  {
+    "file": "s2/178_paper_airplane.png",
+    "themes": [
+      "energy"
+    ],
+    "subject": "Wheee! I'm Flying! ✈️",
+    "paragraphs": [
+      "Grangie, I flew today! ✈️ Ruby folded a paper airplane and threw it across the room, and I chased it. When it landed I lay on top of it and pretended I was flying.",
+      "In my imagination I flew over the whole of Singapore. Over our block, over the sea, over the fish market. Wheee! I landed back on the floor with a crumpled plane under my tummy. Ruby says she'll make another one."
+    ]
+  },
+  {
+    "file": "s2/179_toy_train.png",
+    "subject": "All Aboard the Samson Express! 🚂",
+    "paragraphs": [
+      "Choo choo, Grangie! 🚂 Today I'm a train driver. I'm wearing my blue conductor's hat and driving the Samson Express. All aboard!",
+      "The first stop is the food bowl. The second stop is the scratching post. The last stop is my basket on your table, where I'll sit and watch you work. Tickets cost one chin scratch. Please have your ticket ready."
+    ]
+  },
+  {
+    "file": "s2/180_free_at_last.png",
+    "themes": [
+      "energy"
+    ],
+    "subject": "THE CONE IS OFF!!! 🎉",
+    "paragraphs": [
+      "GRANGIE!!! THE CONE IS OFF!!! 🎉 My soft yellow flower cone is lying on the floor, and I'm FREE! I jumped so high in the air I nearly touched the ceiling!",
+      "I ran around the flat three times. I licked my paws. I scratched my ear with my back foot, which I haven't done in ages. It was glorious. 🌀",
+      "Yati will probably put it back on later. She always does. But right now, at this very moment, I'm a free cat. Happiest day ever! 🐾"
+    ]
+  }
+];
+Array.prototype.push.apply(STORIES, SET2_STORIES);
+
 // ---------- Public entry points ----------
 
 /** One-time setup: shuffle order, reset state, create watchdog + first send trigger. */
@@ -1072,6 +1942,41 @@ function watchdog() {
   p.setProperty('nextSendAt', Utilities.formatDate(at, TZ, 'yyyy-MM-dd HH:mm') + ' SGT (watchdog)');
 }
 
+/**
+ * Run ONCE after pasting a version with new stories. Appends every story index that is not yet
+ * in 'order' (shuffled, set by set) to the END of 'order'. Leaves nextIndex, sentLog, nextSendAt,
+ * welcomeSent and triggers alone. Running it again finds nothing new and changes nothing.
+ * If Samson had already run out and stopped, it clears ranOutNotified and schedules the next send.
+ */
+function appendNewStories() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const p = props_();
+    const order = JSON.parse(p.getProperty('order') || '[]');
+    if (!order.length) { Logger.log('No queue yet: run setup() instead.'); return; }
+    const have = {};
+    order.forEach(function (i) { have[i] = true; });
+    const missing = STORIES.map(function (_, i) { return i; }).filter(function (i) { return !have[i]; });
+    if (!missing.length) {
+      Logger.log('Nothing to add: all ' + STORIES.length + ' stories are already queued.');
+      return;
+    }
+    const added = shuffle_(missing.filter(function (i) { return setOf_(i) === 1; }))
+      .concat(shuffle_(missing.filter(function (i) { return setOf_(i) === 2; })));
+    p.setProperty('order', JSON.stringify(order.concat(added)));
+    Logger.log('Added ' + added.length + ' stories to the end of the queue. Total queued: ' +
+      (order.length + added.length) + '. Unsent: ' + unusedStories_().length + '.');
+    if (p.getProperty('ranOutNotified')) {
+      p.deleteProperty('ranOutNotified');
+      scheduleNext();
+      Logger.log('Samson had run out; restarted. Next: ' + p.getProperty('nextSendAt'));
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 /** Reshuffle after adding new stories: clears queue state (keeps welcomeSent), then runs setup(). */
 function resetQueue() {
   const p = props_();
@@ -1113,9 +2018,12 @@ function unusedStories_() {
   const order = JSON.parse(p.getProperty('order') || '[]');
   const sent = {};
   JSON.parse(p.getProperty('sentLog') || '[]').forEach(function (e) { sent[e.file] = true; });
-  return order.map(function (i) { return STORIES[i]; })
+  return order.map(function (i) { return STORIES[i] ? Object.assign({ set: setOf_(i) }, STORIES[i]) : null; })
     .filter(function (s) { return s && !sent[s.file]; });
 }
+
+/** 1 for the original stories, 2 for stories appended after SET1_COUNT. */
+function setOf_(i) { return i < SET1_COUNT ? 1 : 2; }
 
 /** Next unused story in shuffled order (no weather); used for scheduling checks and tests. */
 function peekNext_() {
@@ -1152,8 +2060,11 @@ function desiredThemes_(w) {
 
 /** Picks today's non-birthday story: weather-matched unused story if any, else next shuffled unused. */
 function pickStory_() {
-  const unused = unusedStories_();
-  if (!unused.length) return null;
+  const all = unusedStories_();
+  if (!all.length) return null;
+  // Finish the oldest set first: weather only chooses among unsent stories of the earliest unsent set.
+  const curSet = Math.min.apply(null, all.map(function (s) { return s.set; }));
+  const unused = all.filter(function (s) { return s.set === curSet; });
   const w = fetchWeather_();
   const tiers = desiredThemes_(w);
   if (tiers) {
@@ -1222,11 +2133,13 @@ function sendMail_(to, bcc, subject, file, innerHtml, text) {
 }
 
 function fetchImage_(file) {
-  const res = UrlFetchApp.fetch(IMG_BASE + encodeURIComponent(file), { muteHttpExceptions: true });
+  const url = file.indexOf('/') === -1 ? IMG_BASE + encodeURIComponent(file)
+    : IMG_ROOT + file.split('/').map(encodeURIComponent).join('/');
+  const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
   if (res.getResponseCode() !== 200) throw new Error('Image fetch failed (' + res.getResponseCode() + '): ' + file);
   const ext = file.split('.').pop().toLowerCase();
   const mime = { png: 'image/png', gif: 'image/gif', webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg' }[ext] || 'image/png';
-  return res.getBlob().setContentType(mime).setName(file);
+  return res.getBlob().setContentType(mime).setName(file.split('/').pop());
 }
 
 function escapeHtml_(s) {
